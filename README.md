@@ -1,57 +1,85 @@
-# Python Assignment Questions and Detailed Answers
+<h1 align="center">🐍 Learn Python by Example</h1>
 
-This repository converts the questions from `ASSIGNMENT.docx` into a browsable assignment. Each section below preserves the question, explains the answer, shows the important implementation idea, and links to a complete Python program.
+<p align="center">
+  <strong>30 assignment questions · 30 runnable solutions</strong><br>
+  Draw with Turtle, process images with Pillow, explore datasets, and build Python applications.
+</p>
 
-## Setup
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#solution-index">Browse questions</a> ·
+  <a href="#datasets-and-application-projects">Jump to projects</a> ·
+  <a href="ASSIGNMENT.docx">Original assignment</a>
+</p>
 
-Python 3.10 or newer is recommended. Turtle, Tkinter, sockets, threading, and the other standard-library modules do not need separate installation. Install the third-party packages used for image processing and data analysis with:
+---
+
+## Quick start
+
+Use Python 3.10 or later. From the project folder, install the packages used for image processing, data analysis, and plotting. Then run a solution by its filename.
 
 ```bash
 python -m pip install -r requirements.txt
+python solutions/question_06_oop_basics.py
 ```
 
-Programs that accept files or folders show their arguments with:
-
-```bash
-python solutions/question_12_image_manipulation.py --help
-```
+> [!TIP]
+> Try Question 6 to see an example of classes and objects in the terminal. For programs that take a file or folder, append `--help` to see their options. Turtle and Tkinter examples need a graphical desktop with Tk support.
 
 ## Solution index
 
-| Question | Topic | Complete answer |
-|---:|---|---|
-| 1 | Turtle basics | [Python file](solutions/question_01_turtle_basics.py) |
-| 2 | Digital images | [Python file](solutions/question_02_digital_images.py) |
-| 3 | Image formats | [Python file](solutions/question_03_image_formats.py) |
-| 4 | Image-processing operations | [Python file](solutions/question_04_image_processing_operations.py) |
-| 5 | RGB to grayscale | [Python file](solutions/question_05_rgb_to_grayscale.py) |
-| 6 | OOP basics | [Python file](solutions/question_06_oop_basics.py) |
-| 7 | Inheritance | [Python file](solutions/question_07_inheritance_types.py) |
-| 8 | Polymorphism and overloading | [Python file](solutions/question_08_polymorphism_operator_overloading.py) |
-| 9 | Abstract classes | [Python file](solutions/question_09_abstract_classes.py) |
-| 10 | Exception handling | [Python file](solutions/question_10_exception_handling.py) |
-| 11 | Turtle shapes | [Python file](solutions/question_11_turtle_shapes.py) |
-| 12 | Image manipulation | [Python file](solutions/question_12_image_manipulation.py) |
-| 13 | Cropping and enhancement | [Python file](solutions/question_13_image_cropping_enhancement.py) |
-| 14 | Student class | [Python file](solutions/question_14_student_oop.py) |
-| 15 | Employee inheritance | [Python file](solutions/question_15_employee_inheritance.py) |
-| 16 | Division exceptions | [Python file](solutions/question_16_division_exception_handling.py) |
-| 17 | Complex-number addition | [Python file](solutions/question_17_complex_operator_overloading.py) |
-| 18 | Two worker threads | [Python file](solutions/question_18_multithreading_numbers.py) |
-| 19 | Student-performance EDA | [Python file](solutions/question_19_student_performance_eda.py) |
-| 20 | Sales EDA | [Python file](solutions/question_20_sales_eda.py) |
-| 21 | Weather EDA | [Python file](solutions/question_21_weather_eda.py) |
-| 22 | Plant-image preparation | [Python file](solutions/question_22_plant_image_dataset_preparation.py) |
-| 23 | Employee EDA | [Python file](solutions/question_23_employee_eda.py) |
-| 24 | X-ray preprocessing | [Python file](solutions/question_24_xray_preprocessing_pipeline.py) |
-| 25 | Student GUI | [Python file](solutions/question_25_student_management_gui.py) |
-| 26 | Client-server program | [Python file](solutions/question_26_client_server.py) |
-| 27 | Request-processing threads | [Python file](solutions/question_27_multithreading_user_requests.py) |
-| 28 | Robust image processor | [Python file](solutions/question_28_robust_image_processor.py) |
-| 29 | Customer-purchase EDA | [Python file](solutions/question_29_customer_purchase_eda.py) |
-| 30 | Image Dataset Management System | [Python file](solutions/question_30_image_dataset_management_system.py) |
+Select a topic to read the question and its walkthrough, or open the full Python solution directly.
 
-## Question 1 Turtle module basics
+### 📘 Foundations · Questions 01–10
+
+| # | Question and walkthrough | Source |
+|---:|---|---|
+| 01 | [Turtle basics](#question-1-turtle-module-basics) | [Python ↗](solutions/question_01_turtle_basics.py) |
+| 02 | [Digital images](#question-2-digital-images) | [Python ↗](solutions/question_02_digital_images.py) |
+| 03 | [Image formats](#question-3-common-image-formats) | [Python ↗](solutions/question_03_image_formats.py) |
+| 04 | [Image-processing operations](#question-4-image-processing-and-five-operations) | [Python ↗](solutions/question_04_image_processing_operations.py) |
+| 05 | [RGB to grayscale](#question-5-rgb-and-grayscale-conversion) | [Python ↗](solutions/question_05_rgb_to_grayscale.py) |
+| 06 | [OOP basics](#question-6-class-object-attributes-and-methods) | [Python ↗](solutions/question_06_oop_basics.py) |
+| 07 | [Inheritance](#question-7-types-of-inheritance) | [Python ↗](solutions/question_07_inheritance_types.py) |
+| 08 | [Polymorphism and overloading](#question-8-polymorphism-and-operator-overloading) | [Python ↗](solutions/question_08_polymorphism_operator_overloading.py) |
+| 09 | [Abstract classes](#question-9-abstract-classes) | [Python ↗](solutions/question_09_abstract_classes.py) |
+| 10 | [Exception handling](#question-10-exception-handling-blocks) | [Python ↗](solutions/question_10_exception_handling.py) |
+
+### 🛠️ Programming practice · Questions 11–18
+
+| # | Question and walkthrough | Source |
+|---:|---|---|
+| 11 | [Turtle shapes](#question-11-turtle-graphics-programming) | [Python ↗](solutions/question_11_turtle_shapes.py) |
+| 12 | [Image manipulation](#question-12-image-manipulation) | [Python ↗](solutions/question_12_image_manipulation.py) |
+| 13 | [Cropping and enhancement](#question-13-image-cropping-and-enhancement) | [Python ↗](solutions/question_13_image_cropping_enhancement.py) |
+| 14 | [Student class](#question-14-oop-programming-with-student) | [Python ↗](solutions/question_14_student_oop.py) |
+| 15 | [Employee inheritance](#question-15-inheritance-programming-with-employee) | [Python ↗](solutions/question_15_employee_inheritance.py) |
+| 16 | [Division exceptions](#question-16-exception-handling-programming) | [Python ↗](solutions/question_16_division_exception_handling.py) |
+| 17 | [Complex-number addition](#question-17-operator-overloading-with-complex-numbers) | [Python ↗](solutions/question_17_complex_operator_overloading.py) |
+| 18 | [Two worker threads](#question-18-multithreading-programming) | [Python ↗](solutions/question_18_multithreading_numbers.py) |
+
+### 🚀 Datasets and projects · Questions 19–30
+
+| # | Question and walkthrough | Source |
+|---:|---|---|
+| 19 | [Student-performance EDA](#question-19-student-performance-dataset) | [Python ↗](solutions/question_19_student_performance_eda.py) |
+| 20 | [Sales EDA](#question-20-sales-dataset-preparation-and-eda) | [Python ↗](solutions/question_20_sales_eda.py) |
+| 21 | [Weather EDA](#question-21-weather-dataset-eda) | [Python ↗](solutions/question_21_weather_eda.py) |
+| 22 | [Plant-image preparation](#question-22-image-dataset-scenario) | [Python ↗](solutions/question_22_plant_image_dataset_preparation.py) |
+| 23 | [Employee EDA](#question-23-eda-for-an-employee-dataset) | [Python ↗](solutions/question_23_employee_eda.py) |
+| 24 | [X-ray preprocessing](#question-24-image-classification-scenario) | [Python ↗](solutions/question_24_xray_preprocessing_pipeline.py) |
+| 25 | [Student GUI](#question-25-gui-based-student-management-system) | [Python ↗](solutions/question_25_student_management_gui.py) |
+| 26 | [Client-server program](#question-26-client-server-programming) | [Python ↗](solutions/question_26_client_server.py) |
+| 27 | [Request-processing threads](#question-27-multithreading-scenario) | [Python ↗](solutions/question_27_multithreading_user_requests.py) |
+| 28 | [Robust image processor](#question-28-robust-image-processing-system) | [Python ↗](solutions/question_28_robust_image_processor.py) |
+| 29 | [Customer-purchase EDA](#question-29-customer-purchasing-behavior-eda) | [Python ↗](solutions/question_29_customer_purchase_eda.py) |
+| 30 | [Image Dataset Management System](#question-30-python-based-image-dataset-management-system) | [Python ↗](solutions/question_30_image_dataset_management_system.py) |
+
+---
+
+## Foundations
+
+### Question 1 Turtle module basics
 
 > Explain the turtle module in Python. Write the basic steps required to create a simple graphical drawing using turtle.
 
@@ -69,7 +97,7 @@ screen.mainloop()
 
 [Complete answer and runnable drawing](solutions/question_01_turtle_basics.py)
 
-## Question 2 Digital images
+### Question 2 Digital images
 
 > What are digital images? Explain the concepts of pixels, resolution, color channels, RGB, and grayscale images.
 
@@ -86,7 +114,7 @@ print(image.size, image.getbands(), gray.getbands())
 
 [Complete pixel and channel demonstration](solutions/question_02_digital_images.py)
 
-## Question 3 Common image formats
+### Question 3 Common image formats
 
 > Explain the different common image formats such as JPEG, PNG, BMP, and GIF. Compare them based on compression, quality, and suitable applications.
 
@@ -99,7 +127,7 @@ The program stores the comparison as structured dictionaries and prints compress
 
 [Complete format comparison program](solutions/question_03_image_formats.py)
 
-## Question 4 Image processing and five operations
+### Question 4 Image processing and five operations
 
 > What is image processing? Explain any five basic image-processing operations that can be performed using Python.
 
@@ -121,7 +149,7 @@ ImageEnhance.Contrast(image).enhance(1.4)
 
 [Complete five-operation Pillow program](solutions/question_04_image_processing_operations.py)
 
-## Question 5 RGB and grayscale conversion
+### Question 5 RGB and grayscale conversion
 
 > Explain the difference between RGB and grayscale images. Write a Python program to convert an RGB image into grayscale using the PIL/Pillow library.
 
@@ -136,7 +164,7 @@ with Image.open(input_path) as source:
 
 [Complete command-line conversion program](solutions/question_05_rgb_to_grayscale.py)
 
-## Question 6 Class object attributes and methods
+### Question 6 Class object attributes and methods
 
 > Explain the concepts of class, object, attributes, and methods in Python with a suitable example.
 
@@ -156,7 +184,7 @@ class BankAccount:
 
 [Complete OOP example with validation](solutions/question_06_oop_basics.py)
 
-## Question 7 Types of inheritance
+### Question 7 Types of inheritance
 
 > What is inheritance in Python? Explain single, multilevel, multiple, and hierarchical inheritance with examples.
 
@@ -180,7 +208,7 @@ class SmartPhone(Camera, Phone):
 
 [Complete examples of all four inheritance types](solutions/question_07_inheritance_types.py)
 
-## Question 8 Polymorphism and operator overloading
+### Question 8 Polymorphism and operator overloading
 
 > Explain polymorphism and operator overloading in Python. Demonstrate operator overloading using the `__add__()` method.
 
@@ -197,7 +225,7 @@ def __add__(self, other):
 
 [Complete polymorphism and `__add__` example](solutions/question_08_polymorphism_operator_overloading.py)
 
-## Question 9 Abstract classes
+### Question 9 Abstract classes
 
 > What are abstract classes in Python? Explain the role of the ABC module and `@abstractmethod` decorator with an example.
 
@@ -216,7 +244,7 @@ class Circle(Shape):
 
 [Complete abstract `Shape` hierarchy](solutions/question_09_abstract_classes.py)
 
-## Question 10 Exception handling blocks
+### Question 10 Exception handling blocks
 
 > Explain exception handling in Python. Differentiate between `try`, `except`, `else`, and `finally` blocks.
 
@@ -237,7 +265,13 @@ finally:
 
 [Complete exception-handling demonstration](solutions/question_10_exception_handling.py)
 
-## Question 11 Turtle graphics programming
+[↑ Back to the solution index](#solution-index)
+
+---
+
+## Programming practice
+
+### Question 11 Turtle graphics programming
 
 > Write a Python program using the turtle module to draw a square, a triangle, a circle, and a star. Use different colors for each shape.
 
@@ -252,7 +286,7 @@ for _ in range(5):
 
 [Complete four-shape Turtle program](solutions/question_11_turtle_shapes.py)
 
-## Question 12 Image manipulation
+### Question 12 Image manipulation
 
 > Write a Python program using Pillow to open an image, display its dimensions, resize it to 300 x 300, rotate it by 90 degrees, convert it to grayscale, and save the processed image.
 
@@ -268,7 +302,7 @@ with Image.open(input_path) as source:
 
 [Complete image-manipulation program](solutions/question_12_image_manipulation.py)
 
-## Question 13 Image cropping and enhancement
+### Question 13 Image cropping and enhancement
 
 > Open an image, crop a selected region, increase brightness, increase contrast, apply a sharpening filter, and save the final image.
 
@@ -283,7 +317,7 @@ image = image.filter(ImageFilter.UnsharpMask(radius=2, percent=150, threshold=3)
 
 [Complete crop and enhancement program](solutions/question_13_image_cropping_enhancement.py)
 
-## Question 14 OOP programming with Student
+### Question 14 OOP programming with Student
 
 > Create a `Student` class having `name`, `roll_no`, and `marks`. Add methods to display information, calculate percentage, and assign a grade. Create at least three objects and display their results.
 
@@ -302,7 +336,7 @@ class Student:
 
 [Complete class with three student objects](solutions/question_14_student_oop.py)
 
-## Question 15 Inheritance programming with Employee
+### Question 15 Inheritance programming with Employee
 
 > Create a base class `Employee` containing employee name and salary. Create `Manager` and `Developer` derived classes, add one appropriate attribute to each, and implement a method to display employee details.
 
@@ -317,7 +351,7 @@ class Manager(Employee):
 
 [Complete employee inheritance program](solutions/question_15_employee_inheritance.py)
 
-## Question 16 Exception handling programming
+### Question 16 Exception handling programming
 
 > Accept two numbers and perform division. Handle division by zero, invalid input, and any other unexpected exception, and display appropriate messages.
 
@@ -336,7 +370,7 @@ except Exception as error:
 
 [Complete interactive division program](solutions/question_16_division_exception_handling.py)
 
-## Question 17 Operator overloading with complex numbers
+### Question 17 Operator overloading with complex numbers
 
 > Create a `ComplexNumber` class containing real and imaginary parts. Overload `+` so two objects can be added using `c3 = c1 + c2`.
 
@@ -352,7 +386,7 @@ def __add__(self, other):
 
 [Complete complex-number class](solutions/question_17_complex_operator_overloading.py)
 
-## Question 18 Multithreading programming
+### Question 18 Multithreading programming
 
 > Create two threads. Thread 1 prints numbers from 1 to 10, and Thread 2 prints their squares. Explain how the two threads execute concurrently.
 
@@ -367,7 +401,13 @@ square_thread.join()
 
 [Complete two-thread program](solutions/question_18_multithreading_numbers.py)
 
-## Question 19 Student performance dataset
+[↑ Back to the solution index](#solution-index)
+
+---
+
+## Datasets and application projects
+
+### Question 19 Student performance dataset
 
 > Create a CSV with at least 20 records containing Student ID, gender, age, department, attendance, assignment score, midterm score, final score, study hours, and result. Read it, identify missing values, calculate average marks, find the highest final score, calculate department averages, and identify attendance below 75%.
 
@@ -386,7 +426,7 @@ The script creates `student_performance.csv` in the current directory when run.
 
 [Complete dataset generator and EDA](solutions/question_19_student_performance_eda.py)
 
-## Question 20 Sales dataset preparation and EDA
+### Question 20 Sales dataset preparation and EDA
 
 > Create at least 30 retail records with product, category, price, quantity, discount, sales, region, and date. Determine the highest-sales product, highest-revenue category, highest-sales region, average price, missing or duplicate records, and low-sales products.
 
@@ -402,7 +442,7 @@ low_sales = product_sales[product_sales <= low_threshold]
 
 [Complete 30-record sales generator and EDA](solutions/question_20_sales_eda.py)
 
-## Question 21 Weather dataset EDA
+### Question 21 Weather dataset EDA
 
 > Prepare at least 30 days of date, temperature, humidity, rainfall, wind speed, and weather condition. Calculate temperature statistics, the maximum-rainfall day, the temperature-humidity relationship, the most common condition, and possible temperature outliers.
 
@@ -420,7 +460,7 @@ outliers = weather[(weather["Temperature"] < q1 - 1.5 * iqr) |
 
 [Complete weather generator and EDA](solutions/question_21_weather_eda.py)
 
-## Question 22 Image dataset scenario
+### Question 22 Image dataset scenario
 
 > Explain how to prepare healthy and diseased plant-leaf images, including resizing, format checking, RGB or grayscale conversion, normalization, organization, duplicate detection, train-validation-test splitting, and augmentation.
 
@@ -436,7 +476,7 @@ normalized = np.asarray(image, dtype=np.float32) / 255.0
 
 [Complete preparation pipeline](solutions/question_22_plant_image_dataset_preparation.py)
 
-## Question 23 EDA for an employee dataset
+### Question 23 EDA for an employee dataset
 
 > Given Employee ID, age, gender, department, salary, experience, performance score, and working hours, calculate average salary, the department with the highest average salary, average experience, missing values, the employee with the highest performance score, and the experience-salary relationship.
 
@@ -450,7 +490,7 @@ correlation = employees["Experience"].corr(employees["Salary"])
 
 [Complete employee EDA program](solutions/question_23_employee_eda.py)
 
-## Question 24 Image classification scenario
+### Question 24 Image classification scenario
 
 > A hospital wants to classify X-ray images. Explain a complete Python preprocessing pipeline including loading, resizing, normalization, grayscale or RGB conversion, splitting, augmentation, and corrupted-image handling.
 
@@ -467,7 +507,7 @@ with Image.open(path) as source:
 
 [Complete X-ray preprocessing and manifest builder](solutions/question_24_xray_preprocessing_pipeline.py)
 
-## Question 25 GUI based Student Management System
+### Question 25 GUI based Student Management System
 
 > Design a GUI that accepts student name, roll number, and marks; calculates percentage; displays grade; and clears the fields. Explain the GUI library and major components.
 
@@ -483,7 +523,7 @@ window.mainloop()
 
 [Complete Tkinter Student Management System](solutions/question_25_student_management_gui.py)
 
-## Question 26 Client server programming
+### Question 26 Client server programming
 
 > A client sends a student's roll number to a server, and the server returns the result. Write basic Python client and server programs using `socket` and explain the communication process.
 
@@ -500,7 +540,7 @@ The example binds to `127.0.0.1`, so it accepts local-machine connections only. 
 
 [Complete TCP client and server](solutions/question_26_client_server.py)
 
-## Question 27 Multithreading scenario
+### Question 27 Multithreading scenario
 
 > Explain why multithreading can help a web application receiving 10 simultaneous requests. Create five threads that print when each user request starts and completes.
 
@@ -519,7 +559,7 @@ for thread in threads:
 
 [Complete five-request simulation](solutions/question_27_multithreading_user_requests.py)
 
-## Question 28 Robust image processing system
+### Question 28 Robust image processing system
 
 > Process hundreds of images from a folder: ignore unsupported formats, detect corruption, resize valid images to 224 x 224, convert to RGB, save to another directory, count successes and failures, and use exception handling.
 
@@ -538,7 +578,7 @@ except (OSError, ValueError, UnidentifiedImageError):
 
 [Complete robust folder processor](solutions/question_28_robust_image_processor.py)
 
-## Question 29 Customer purchasing behavior EDA
+### Question 29 Customer purchasing behavior EDA
 
 > Prepare at least 50 customer records with demographic, purchase, order, rating, payment, and satisfaction fields. Display information, check missing values and duplicates, calculate descriptive statistics, find popular category and highest-average city, calculate average rating, identify high-value customers, find correlations, and create at least three plots.
 
@@ -554,7 +594,7 @@ correlations = customers.select_dtypes(include="number").corr()
 
 [Complete 50-record EDA and plotting program](solutions/question_29_customer_purchase_eda.py)
 
-## Question 30 Python based Image Dataset Management System
+### Question 30 Python based Image Dataset Management System
 
 > Design a system that reads multiple image folders; records image name, class, dimensions, format, and file size; detects corruption; preprocesses images; writes CSV; performs EDA; uses multithreading; provides a folder-selection GUI; and displays totals for images, classes, formats, and corrupted files. Explain the architecture and Python concepts or modules used at each stage.
 
@@ -582,6 +622,11 @@ python solutions/question_30_image_dataset_management_system.py --source images 
 
 [Complete architecture and working prototype](solutions/question_30_image_dataset_management_system.py)
 
-## Notes on generated files
+[↑ Back to the solution index](#solution-index)
 
-Questions 19, 20, 21, 23, and 29 generate their example CSV files when executed, which keeps the datasets reproducible and shows exactly how every record was created. Image questions intentionally require the user to provide source images; they never overwrite the originals. Output paths can be changed through command-line arguments shown by each program's `--help` option.
+---
+
+## Working with data and images
+
+- **Example datasets.** Questions 19, 20, 21, 23, and 29 generate CSVs when you run them. Question 29 also saves three plots.
+- **Image inputs.** For programs that process files or directories, use your own source images and choose a separate output path. Run the program with `--help` to see its arguments.
