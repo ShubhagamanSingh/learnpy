@@ -26,6 +26,10 @@ python solutions/question_06_oop_basics.py
 > [!TIP]
 > Try Question 6 to see an example of classes and objects in the terminal. For programs that take a file or folder, append `--help` to see their options. Turtle and Tkinter examples need a graphical desktop with Tk support.
 
+Each question includes a step-by-step explanation of the script and a real-life example with inputs or an outcome you can picture. The short code samples illustrate part of each solution. Follow the Python link for the full script and its imports.
+
+When you see `if __name__ == "__main__":` near the bottom of a script, start reading there to find what runs first. The `def` blocks above it define functions, which do their work when the script calls them. In a function definition, `name: str` and `-> None` are type hints that describe the expected input and whether the function returns a value.
+
 ## Solution index
 
 Select a topic to read the question and its walkthrough, or open the full Python solution directly.
@@ -95,6 +99,14 @@ for _ in range(4):
 screen.mainloop()
 ```
 
+**Code walkthrough**
+
+1. When you run the file, Python calls `draw_square()`. The default `side_length` is `120`. `turtle.Screen()` opens the window and `turtle.Turtle()` creates the pen that draws in it.
+2. `pen.color("navy", "skyblue")` sets the outline and fill colors. Between `begin_fill()` and `end_fill()`, `range(4)` repeats the same move four times. Each `forward(side_length)` draws one side and each `right(90)` points the pen along the next side. The `_` means the loop counter is unused.
+3. `hideturtle()` hides the cursor after drawing. `screen.mainloop()` waits for window events so you can see the finished square until you close the window.
+
+**Real-life example.** To sketch an outline of a square garden bed on a plan, draw four equal edges and turn 90 degrees at each corner. Calling `draw_square(60)` keeps that shape and draws it with half-length sides.
+
 [Complete answer and runnable drawing](solutions/question_01_turtle_basics.py)
 
 ### Question 2 Digital images
@@ -112,6 +124,14 @@ gray = image.convert("L")
 print(image.size, image.getbands(), gray.getbands())
 ```
 
+**Code walkthrough**
+
+1. `Image.new("RGB", (3, 2))` creates a blank canvas with three columns and two rows, for six pixels total. `image.load()` gives the code access to the individual pixels.
+2. Each assignment uses coordinates starting at zero. For example, `pixels[1, 0] = (0, 255, 0)` makes the middle pixel in the top row green. The outer `y` loop moves row by row, and the inner `x` loop prints each pixel across that row.
+3. `image.convert("L")` creates a grayscale copy, where each pixel has a single brightness value. `getbands()` shows the switch from three channels to one, and `list(grayscale.getdata())` displays all six brightness values.
+
+**Real-life example.** Zoom far into a phone photo until individual colored squares appear. Each square is a pixel like the ones in this tiny canvas. The sample's top-right blue pixel has RGB values `(0, 0, 255)` and becomes a single dark-gray value after conversion.
+
 [Complete pixel and channel demonstration](solutions/question_02_digital_images.py)
 
 ### Question 3 Common image formats
@@ -124,6 +144,14 @@ print(image.size, image.getbands(), gray.getbands())
 - **GIF** stores palette images with at most 256 colors per frame. It supports animation and simple transparency, making it useful for short animations and simple graphics rather than detailed photographs.
 
 The program stores the comparison as structured dictionaries and prints compression, quality, special capabilities, and suitable uses for each format.
+
+**Code walkthrough**
+
+1. `FORMATS` is a list holding four dictionaries. Each dictionary stores one format's information as named fields, such as `"compression"` and `"best_use"`.
+2. `for item in FORMATS` reads one dictionary at a time. `item['format']` gets its name, while `item['compression']` gets its compression description. In an f-string, Python replaces each `{...}` with the value inside it.
+3. `print_comparison()` prints the stored information. Add another dictionary using the same field names and the loop will display it automatically.
+
+**Real-life example.** A café building a menu page might use JPEG for a food photo to keep the file small and PNG for a logo that needs a transparent background. The program's `Suitable for` lines help decide which format fits each asset.
 
 [Complete format comparison program](solutions/question_03_image_formats.py)
 
@@ -147,6 +175,14 @@ image.convert("L")
 ImageEnhance.Contrast(image).enhance(1.4)
 ```
 
+**Code walkthrough**
+
+1. `argparse` reads your input filename and optional `--output-dir`. `mkdir(parents=True, exist_ok=True)` creates the destination and any missing parent folders. `with Image.open(...)` closes the source file when the block finishes.
+2. `source.convert("RGB")` gives the operations a common color mode. `image.size` provides width and height. The crop coordinates use `//` for whole-pixel positions at one-quarter and three-quarters of each dimension, selecting the middle of the image.
+3. The first four outputs each start from `image` and save the result of one operation. The fifth starts from `image` as well, increases contrast by a factor of `1.4`, and sharpens that version before saving it. The prefixes `01` through `05` make the files easy to compare.
+
+**Real-life example.** For an online shoe listing, run the script on a product photo. Compare the square preview, the center crop, the rotated copy, the grayscale version, and the sharpened version side by side in `processed_q04/`.
+
 [Complete five-operation Pillow program](solutions/question_04_image_processing_operations.py)
 
 ### Question 5 RGB and grayscale conversion
@@ -161,6 +197,14 @@ with Image.open(input_path) as source:
     grayscale_image = rgb_image.convert("L")
     grayscale_image.save(output_path)
 ```
+
+**Code walkthrough**
+
+1. The command line takes an input path and an optional output path. The `nargs="?"` setting lets you leave the second path out, in which case the script uses `grayscale.png`.
+2. Inside `with Image.open(input_path)`, the first conversion puts the image into RGB. The second, `rgb_image.convert("L")`, turns each pixel's three color values into one brightness value with Pillow's built-in weighting.
+3. `grayscale_image.save(output_path)` writes the new picture. `output_path.resolve()` turns the path into a full location so you can find it after the script finishes.
+
+**Real-life example.** Run `python solutions/question_05_rgb_to_grayscale.py poster.jpg poster_gray.png` to make a grayscale preview of a flyer for black-and-white printing. The preview helps you see whether the lettering still stands out when the colors become shades of gray.
 
 [Complete command-line conversion program](solutions/question_05_rgb_to_grayscale.py)
 
@@ -181,6 +225,14 @@ class BankAccount:
     def deposit(self, amount):
         self.balance += amount
 ```
+
+**Code walkthrough**
+
+1. `BankAccount("Alice", 1000)` calls `__init__()` to put `"Alice"` in `self.owner` and `1000` in `self.balance`. Bob's object gets its own values. Both can read the `bank_name` defined on the class.
+2. When you call `alice_account.deposit(250)`, `self` refers to Alice's account. The method checks that the deposit is positive and then adds it to her balance with `+=`. `bob_account.withdraw(100)` checks his balance before subtracting with `-=`.
+3. `display()` reads one account's stored values. The `:.2f` format shows its balance with two decimal places.
+
+**Real-life example.** Alice starts with ₹1,000 and deposits ₹250. Bob starts with ₹500 and withdraws ₹100. The script displays ₹1,250.00 for Alice and ₹400.00 for Bob because each transaction updates the account it was called on.
 
 [Complete OOP example with validation](solutions/question_06_oop_basics.py)
 
@@ -206,6 +258,14 @@ class SmartPhone(Camera, Phone):
     pass
 ```
 
+**Code walkthrough**
+
+1. `class Dog(Animal)` gives `Dog` one parent. Its own `speak()` method replaces the inherited version, so `Dog().speak()` returns `"Woof"`.
+2. `Teacher` inherits from `Person`, which inherits from `LivingThing`. A teacher object can therefore call `teach()`, `introduce()`, and `status()`, even though those methods are defined at different levels.
+3. `SmartPhone` has two parents and can use both `take_photo()` and `call()`. The `pass` line leaves the class body empty. `SmartPhone.mro()` lists the classes Python searches for methods. In the final example, two child classes, `Circle` and `Rectangle`, share one parent and both get `color()` from `Shape`.
+
+**Real-life example.** A smartphone in a store's catalog can have both camera and calling features. The example models those features in `Camera` and `Phone` and combines them in `SmartPhone`, so one object can respond to both actions.
+
 [Complete examples of all four inheritance types](solutions/question_07_inheritance_types.py)
 
 ### Question 8 Polymorphism and operator overloading
@@ -222,6 +282,14 @@ def __add__(self, other):
         return NotImplemented
     return Vector(self.x + other.x, self.y + other.y)
 ```
+
+**Code walkthrough**
+
+1. `Circle` stores a radius and uses `pi * radius**2` for area. `Rectangle` stores width and height and multiplies them. `print_area(shape)` calls `shape.area()` in both cases. The object you pass in supplies the right calculation.
+2. `@dataclass(frozen=True)` gives `Vector` a constructor for `x` and `y` and prevents changing those fields after creation. When Python evaluates `first + second`, it calls `first.__add__(second)`.
+3. The method checks the other operand with `isinstance()`. For a second vector, it adds matching components and returns a new `Vector`. For an unsupported type, `NotImplemented` tells Python to look for another way to handle the operator.
+
+**Real-life example.** A robot moves two tiles east and three north, then four east and one north. `Vector(2, 3) + Vector(4, 1)` gives `Vector(x=6, y=4)`, its total movement from the start.
 
 [Complete polymorphism and `__add__` example](solutions/question_08_polymorphism_operator_overloading.py)
 
@@ -241,6 +309,14 @@ class Circle(Shape):
     def area(self) -> float:
         return pi * self.radius ** 2
 ```
+
+**Code walkthrough**
+
+1. `class Shape(ABC)` creates the base class. The `@abstractmethod` line above `area()` makes that method a requirement for concrete shapes. Python raises `TypeError` if you try to create a `Shape()` directly.
+2. `Circle` and `Rectangle` supply their own `area()` formulas. Both inherit `describe()`, which reads the class name with `type(self).__name__` and formats the result of `self.area()` to two decimal places.
+3. The loop calls `describe()` for each object in the `shapes` list. The same formatting code prints `Circle area = 19.63` and `Rectangle area = 24.00` using the two formulas.
+
+**Real-life example.** A landscaping app might show the area of a round flower bed and a rectangular lawn in the same report. Every bed type needs an area formula, and the shared reporting method can display the result for any type that provides one.
 
 [Complete abstract `Shape` hierarchy](solutions/question_09_abstract_classes.py)
 
@@ -263,6 +339,14 @@ finally:
     print("Attempt finished")
 ```
 
+**Code walkthrough**
+
+1. `safe_divide()` takes two strings. Inside `try`, `float()` converts them into numbers and `/` divides them. An error jumps to the matching `except` block.
+2. `safe_divide("10", "2")` reaches `else`, which prints and returns `5.0`. `safe_divide("10", "0")` reaches the `ZeroDivisionError` handler. `safe_divide("ten", "2")` reaches the `ValueError` handler. Both handlers return `None` to signal that no result is available.
+3. `finally` prints the completion message after every attempt, even when a `return` has already been reached in another block.
+
+**Real-life example.** A café splitting a ₹600 bill among three people can show ₹200 per person. If the guest count is zero or the cashier types `three`, the same flow gives a useful error and completes the attempt.
+
 [Complete exception-handling demonstration](solutions/question_10_exception_handling.py)
 
 [↑ Back to the solution index](#solution-index)
@@ -284,6 +368,14 @@ for _ in range(5):
     pen.right(144)
 ```
 
+**Code walkthrough**
+
+1. `draw_shapes()` opens an 800 × 600 window. Before drawing each shape, `move_to()` lifts the pen, moves it to new coordinates with `goto(x, y)`, then lowers it so the next move draws a line.
+2. `polygon()` repeats one forward step and one turn per side. For the blue square, `360 / 4` gives a 90-degree turn. For the green triangle, `360 / 3` gives 120 degrees.
+3. `pen.circle(70)` draws a purple circle with radius 70. The red star uses five forward moves and 144-degree turns, which make its lines cross. The window waits in `mainloop()` when the drawing is done.
+
+**Real-life example.** Imagine making a classroom flashcard with four colored shapes. Lifting and moving the pen between shapes keeps the card free of connecting lines, just as picking up a marker does on paper.
+
 [Complete four-shape Turtle program](solutions/question_11_turtle_shapes.py)
 
 ### Question 12 Image manipulation
@@ -300,6 +392,14 @@ with Image.open(input_path) as source:
     image.save(output_path)
 ```
 
+**Code walkthrough**
+
+1. `manipulate_image()` opens the input and prints its original `width` and `height` before applying any changes.
+2. The same `image` variable is reassigned after each operation. `resize((300, 300))` makes a square and can stretch a rectangular photo. `rotate(90, expand=True)` turns that square 90 degrees counterclockwise. `convert("L")` turns the rotated result into grayscale.
+3. `save(output_path)` writes a single image containing all three changes. If you give the script only an input path, its default output is `processed_q12.png`.
+
+**Real-life example.** Given a sideways 640 × 480 photo, the script reports `640 x 480` first and writes a turned, grayscale 300 × 300 copy. Open both files to see how the changes build on one another.
+
 [Complete image-manipulation program](solutions/question_12_image_manipulation.py)
 
 ### Question 13 Image cropping and enhancement
@@ -314,6 +414,14 @@ image = ImageEnhance.Brightness(image).enhance(1.25)
 image = ImageEnhance.Contrast(image).enhance(1.35)
 image = image.filter(ImageFilter.UnsharpMask(radius=2, percent=150, threshold=3))
 ```
+
+**Code walkthrough**
+
+1. The optional `--crop` argument takes four integers in left, top, right, bottom order. If you skip it, the script uses the middle half of the width and height. For an 800 × 600 image, the default box is `(200, 150, 600, 450)`.
+2. The script crops first. It passes that smaller image to `ImageEnhance.Brightness` with `1.25`, then passes the result to `ImageEnhance.Contrast` with `1.35`. In both operations, a factor of `1.0` would leave that property as it was.
+3. `UnsharpMask` emphasizes edges so details can be easier to see. `radius` controls the area used around an edge, `percent` controls the strength, and `threshold` limits changes in areas with little tonal difference. The last line saves the enhanced result.
+
+**Real-life example.** Suppose a photographed receipt is dark and surrounded by a tabletop. Use `--crop` to select just the receipt, then compare the saved image to see if the brighter paper and sharper edges make the text clearer.
 
 [Complete crop and enhancement program](solutions/question_13_image_cropping_enhancement.py)
 
@@ -334,6 +442,14 @@ class Student:
         return sum(self.marks) / len(self.marks)
 ```
 
+**Code walkthrough**
+
+1. `@dataclass` creates the constructor from `name`, `roll_no`, and `marks`, so `Student(...)` can store those three values directly. Each object in the sample list has its own marks.
+2. `percentage()` uses `sum(self.marks)` for the total and `len(self.marks)` for the number of subjects. Their quotient is the percentage when each subject is out of 100. The full script checks for an empty list and returns `0.0` to avoid dividing by zero.
+3. `grade()` checks cutoffs from highest to lowest and returns at the first match. The final loop calls `display()` once per student to print name, roll number, marks, percentage, and grade.
+
+**Real-life example.** A teacher entering Aarav's five marks of `91, 86, 94, 89, 92` gets a total of 452. The code divides by five to display `90.40%` and assigns `A+`.
+
 [Complete class with three student objects](solutions/question_14_student_oop.py)
 
 ### Question 15 Inheritance programming with Employee
@@ -348,6 +464,14 @@ class Manager(Employee):
         super().__init__(name, salary)
         self.team_size = team_size
 ```
+
+**Code walkthrough**
+
+1. `Employee.__init__()` stores the name and salary, and `Employee.details()` formats those fields as a string.
+2. `Manager` and `Developer` both call `super().__init__(name, salary)` to reuse that setup. Each then stores its own field. Their `details()` methods call `super().details()` to get the shared text and add role-specific information.
+3. The final loop calls `employee.details()` on each object in the same list. Python chooses the manager or developer version according to the object it is given.
+
+**Real-life example.** A company directory can show Meera's name and salary plus her team size of eight, and Rohan's name and salary plus his primary language, Python. Common fields are formatted in one place.
 
 [Complete employee inheritance program](solutions/question_15_employee_inheritance.py)
 
@@ -368,6 +492,14 @@ except Exception as error:
     print(f"Unexpected error: {error}")
 ```
 
+**Code walkthrough**
+
+1. `input()` waits for you to type a value and returns text. The program calls `float()` on each answer so values such as `2.5` can be used in division.
+2. A value like `five` makes `float()` raise `ValueError`. A denominator of `0` raises `ZeroDivisionError`. The broader `except Exception as error` comes after the two specific handlers and can report unexpected failures such as an end-of-input error.
+3. `else` prints `Result: ...` after a successful calculation. `finally` prints `Program finished.` for success and for handled errors. Run the script again to try another pair.
+
+**Real-life example.** A driver enters `150` kilometres and `3` hours, and the program displays `Result: 50.0` for the average speed. If the driver enters `0` hours, the program prints `Cannot divide by zero.`
+
 [Complete interactive division program](solutions/question_16_division_exception_handling.py)
 
 ### Question 17 Operator overloading with complex numbers
@@ -384,6 +516,14 @@ def __add__(self, other):
                          self.imaginary + other.imaginary)
 ```
 
+**Code walkthrough**
+
+1. `ComplexNumber(4, 5)` stores `4` as `real` and `5` as `imaginary`. The dataclass has `frozen=True`, so its fields stay fixed once the object is created.
+2. In `c3 = c1 + c2`, Python calls `c1.__add__(c2)`. The method confirms that `c2` is a `ComplexNumber` and then computes `4 + 2` for the real part and `5 + (-3)` for the imaginary part.
+3. The method returns a new object with those parts. When it appears in the output, `__str__()` chooses the sign and uses `abs()` for the imaginary magnitude, so the result displays as `6 + 2i`.
+
+**Real-life example.** Audio software uses complex numbers to represent components of a signal at a given frequency. If two signals contribute `4 + 5i` and `2 - 3i` at the same frequency, their combined contribution is `6 + 2i`.
+
 [Complete complex-number class](solutions/question_17_complex_operator_overloading.py)
 
 ### Question 18 Multithreading programming
@@ -398,6 +538,14 @@ square_thread.start()
 number_thread.join()
 square_thread.join()
 ```
+
+**Code walkthrough**
+
+1. `print_numbers()` and `print_squares()` each loop through `range(1, 11)`, which includes 1 and stops before 11. The second function uses `number**2` to square the current number.
+2. `Thread(target=print_numbers)` gives one worker its function to run. The other worker receives `print_squares`. Calling `start()` on both before joining either lets their work overlap. The short `sleep()` pauses give each worker a chance to run while the other waits.
+3. Each `join()` waits for its worker to finish. You may see `Number thread: 3` near `Square thread: 3^2 = 9` in either order. `Both threads completed.` prints after both are done.
+
+**Real-life example.** Two classroom helpers prepare paired study sheets. One reads out the numbers and the other reads out their squares. Their announcements can overlap in time, while the class starts the next exercise only after both helpers finish.
 
 [Complete two-thread program](solutions/question_18_multithreading_numbers.py)
 
@@ -424,6 +572,14 @@ low_attendance = students[students["Attendance"] < 75]
 
 The script creates `student_performance.csv` in the current directory when run.
 
+**Code walkthrough**
+
+1. `create_dataset()` builds 20 dictionaries, one per student, and turns them into a pandas `DataFrame`, a table with named columns. Two fields are set to `None` so the CSV has blanks. `to_csv(..., index=False)` writes the table without adding pandas' row numbers as a column.
+2. `pd.read_csv()` reads the saved file. `isna().sum()` counts blanks in each column. `mean(axis=1)` averages the three marks across each student's row. Calling `.mean()` on `Average_Marks` then averages the student results.
+3. `idxmax()` finds the row label for the largest final score and `.loc[...]` retrieves that row. `groupby("Department")` gathers rows by department before averaging. The attendance filter selects known scores strictly below `75`.
+
+**Real-life example.** A lecturer can use the attendance list to follow up with a student at 68%. A student at exactly 75% stays off that list, and a blank attendance entry appears in the missing-value count for the lecturer to investigate.
+
 [Complete dataset generator and EDA](solutions/question_19_student_performance_eda.py)
 
 ### Question 20 Sales dataset preparation and EDA
@@ -439,6 +595,14 @@ region_sales = sales.groupby("Region")["Sales"].sum()
 low_threshold = product_sales.quantile(0.25)
 low_sales = product_sales[product_sales <= low_threshold]
 ```
+
+**Code walkthrough**
+
+1. `create_dataset()` loops 30 times to create sales records. `%` gives a remainder, which the program uses to cycle through the product and region lists. Each row calculates net sales by multiplying unit price by quantity, then multiplying by the fraction left after the discount.
+2. `analyze()` reads the CSV. The three `groupby(...)["Sales"].sum()` calls add sales by product, category, or region. `sort_values(ascending=False)` puts the largest total first. The price mean uses one price per transaction row, and `duplicated().sum()` counts repeated rows.
+3. `.quantile(0.25)` finds the first-quartile cutoff among the product totals. The `<=` filter lists every product whose total is at or below that cutoff.
+
+**Real-life example.** A shop sells two ₹2,500 pairs of headphones at a 10% discount. The row contributes `2500 × 2 × 0.90 = ₹4,500` to the headphones, Electronics, and the sale's region totals. A second headphone sale adds to the same product total.
 
 [Complete 30-record sales generator and EDA](solutions/question_20_sales_eda.py)
 
@@ -458,6 +622,14 @@ outliers = weather[(weather["Temperature"] < q1 - 1.5 * iqr) |
                    (weather["Temperature"] > q3 + 1.5 * iqr)]
 ```
 
+**Code walkthrough**
+
+1. `create_dataset()` adds one `timedelta` per day to the start date to make 30 daily records. It deliberately inserts a `44.0` temperature to give the outlier check something to find.
+2. `analyze()` reads the dates as dates and reports the temperature mean, median, minimum, and maximum. `idxmax()` and `.loc` look up the wettest day's entire row. `.mode()` finds the most common weather condition, and `.corr()` measures how temperature and humidity move together in these sample rows.
+3. The difference between the 75th and 25th percentiles is the interquartile range. The script uses that range to set lower and upper limits. `|` combines the two comparisons so a row is picked if it falls below the lower limit or above the upper limit.
+
+**Real-life example.** A school weather club sees a 44 °C reading among days in the high twenties and low thirties. The script flags it for review. Students can compare it with their handwritten log to see whether it was a genuine hot day or a typing error.
+
 [Complete weather generator and EDA](solutions/question_21_weather_eda.py)
 
 ### Question 22 Image dataset scenario
@@ -474,6 +646,14 @@ digest = hashlib.sha256(image.tobytes()).hexdigest()
 normalized = np.asarray(image, dtype=np.float32) / 255.0
 ```
 
+**Code walkthrough**
+
+1. `prepare_dataset()` takes the label from the first folder under the input root and looks for supported filename extensions. `normalized_image()` opens each candidate, calls `load()` to read the pixels, converts to RGB, and uses `ImageOps.fit()` to crop and resize it to 224 × 224.
+2. `pixel_hash()` turns the prepared pixel bytes into a fingerprint. The `seen_hashes` set remembers fingerprints already encountered. A repeat is skipped before splitting, so copies with the same prepared pixels cannot enter multiple splits through that loop.
+3. A fixed seed makes the shuffled order repeatable. The script saves the split images as JPEGs and creates a flipped JPEG for each training image. It divides one sample array by `255.0` to demonstrate normalization. The saved JPEGs still contain regular image pixels.
+
+**Real-life example.** A gardening club collects `healthy/` and `diseased/` leaf photos. Two members submit identical copies of one photo under different names. The fingerprint check keeps one copy, and a training image can get a mirrored version while validation and test files stay as saved.
+
 [Complete preparation pipeline](solutions/question_22_plant_image_dataset_preparation.py)
 
 ### Question 23 EDA for an employee dataset
@@ -487,6 +667,14 @@ department_salary = employees.groupby("Department")["Salary"].mean()
 top = employees.loc[employees["Performance_Score"].idxmax()]
 correlation = employees["Experience"].corr(employees["Salary"])
 ```
+
+**Code walkthrough**
+
+1. By default, `create_example()` writes a sample table of 16 employees. To preserve and read your own input file, pass `--use-existing --csv employee_records.csv` to skip generation.
+2. `analyze()` uses `.mean()` on the `Salary` and `Experience` columns. `groupby("Department")["Salary"].mean()` creates one average salary per department. Sorting the result puts the highest first.
+3. `isna().sum()` counts empty cells by column. `idxmax()` selects the first employee row with the highest performance score if there is a tie. `.corr()` compares experience and salary across employees.
+
+**Real-life example.** An HR assistant comparing two departments can use this report to see that salaries of ₹40,000 and ₹60,000 in one department average ₹50,000. A blank `Working_Hours` entry can appear in the missing-data count while that employee's salary still contributes to the average.
 
 [Complete employee EDA program](solutions/question_23_employee_eda.py)
 
@@ -505,6 +693,14 @@ with Image.open(path) as source:
     array = np.asarray(image, dtype=np.float32) / 255.0
 ```
 
+**Code walkthrough**
+
+1. `preprocess()` opens an image, reads its pixels, and uses `"L"` for one grayscale channel. `ImageOps.pad()` scales the image to fit a 224 × 224 square and fills the remaining space with black. NumPy turns the pixels into a number grid, and dividing by `255.0` puts values between 0 and 1.
+2. `build_manifests()` checks the resulting grid shape and puts each successful path and folder label in `valid`. A file that raises a handled error goes into the corruption report with its error message.
+3. The script shuffles valid paths with a fixed seed, slices them into three groups, and writes one CSV list per group. Those CSVs point to the source files. A training loader can call `preprocess()` again and apply training-only augmentation.
+
+**Real-life example.** In a class exercise using synthetic X-ray-like images, a 400 × 200 image fits inside the square with black space above and below. An unreadable `broken.png` appears in `corrupted.csv`, so it can be investigated before training.
+
 [Complete X-ray preprocessing and manifest builder](solutions/question_24_xray_preprocessing_pipeline.py)
 
 ### Question 25 GUI based Student Management System
@@ -520,6 +716,14 @@ ttk.Button(frame, text="Calculate", command=self.calculate)
 ttk.Button(frame, text="Clear", command=self.clear)
 window.mainloop()
 ```
+
+**Code walkthrough**
+
+1. `tk.Tk()` opens the window. The app creates five mark inputs and uses `StringVar` objects to connect the entries and result labels to program values. `grid()` places the widgets in numbered rows and columns.
+2. `command=self.calculate` gives the Calculate button a function to call later, when clicked. `calculate()` checks name and roll number first, converts the five mark strings with `float()`, and shows an error for nonnumeric marks or marks outside 0 to 100.
+3. On success, the method averages the marks and uses `.set()` to update the percentage and grade shown in the window. The Clear button calls `clear()` to empty the inputs and reset the two result labels to dashes.
+
+**Real-life example.** A teacher enters roll number `S001` and marks `80, 85, 90, 75, 70`. Clicking Calculate shows `80.00%` and `A`. Clicking Clear prepares the form for the next student.
 
 [Complete Tkinter Student Management System](solutions/question_25_student_management_gui.py)
 
@@ -537,6 +741,14 @@ python solutions/question_26_client_server.py client --roll S001
 ```
 
 The example binds to `127.0.0.1`, so it accepts local-machine connections only. A production version would need authentication, a structured protocol, request-size limits, timeouts, encryption, logging, and controlled exposure.
+
+**Code walkthrough**
+
+1. In `server` mode, `bind()` sets the address and port, `listen()` prepares the socket for connections, and `accept()` waits for one. The default address and port are `127.0.0.1` and `5000`.
+2. In `client` mode, `connect()` opens that connection. `encode("utf-8")` turns the roll number string into bytes for `sendall()`. The server reads the short request with `recv()`, decodes the bytes into text, removes surrounding spaces, and converts letters to uppercase.
+3. `RESULTS.get()` looks up the roll number and supplies `Result not found` for an unknown key. The server sends the chosen text as bytes and the client decodes and prints it. After serving that client, the server loops back to wait for another connection.
+
+**Real-life example.** Think of a student asking the results desk for roll number `S001`. In the example, a client sends that number and the server replies `Pass - 82%`. Try `S999` to see the reply for an unknown roll number.
 
 [Complete TCP client and server](solutions/question_26_client_server.py)
 
@@ -557,6 +769,14 @@ for thread in threads:
     thread.join()
 ```
 
+**Code walkthrough**
+
+1. The list comprehension builds five `Thread` objects, with IDs 1 through 5. Each gets `process_request` as its target and `args=(request_id,)` as its arguments. The comma makes a one-item tuple.
+2. `process_request()` prints a start message, waits briefly with `time.sleep()`, and prints a completion message. The wait represents the time a request might spend waiting for another service.
+3. The first loop starts every thread. The second waits for each with `join()`. Several start messages can appear before the first completion message, because the requests can wait at the same time.
+
+**Real-life example.** Five students look up book availability on a library website. While the first lookup waits for the catalog database, the server can start the other lookups. The printed request IDs let you follow each lookup's start and finish separately.
+
 [Complete five-request simulation](solutions/question_27_multithreading_user_requests.py)
 
 ### Question 28 Robust image processing system
@@ -576,6 +796,14 @@ except (OSError, ValueError, UnidentifiedImageError):
     failed += 1
 ```
 
+**Code walkthrough**
+
+1. `rglob("*")` searches the input folder and its subfolders. The first `if` uses `continue` to skip directories and files whose lowercase extension is outside the supported set.
+2. Inside `try`, `source.load()` reads the pixels so Pillow can detect many damaged files. `ImageOps.fit()` fills a 224 × 224 image while preserving proportions by cropping where needed. `relative_to()` keeps the original subfolder layout, and `with_suffix(".jpg")` gives the saved file a JPEG name.
+3. A successful save increments `successful`. An error the script handles increments `failed`, prints the file name and error, and lets the loop continue. Unsupported files are skipped before either counter changes.
+
+**Real-life example.** Suppose a shop's photo folder contains valid files `shoe.png` and `shirt.jpg`, a broken `bag.png`, and `notes.txt`. The run saves `shoe.jpg` and `shirt.jpg`, reports two successes and one failure, and skips the notes file.
+
 [Complete robust folder processor](solutions/question_28_robust_image_processor.py)
 
 ### Question 29 Customer purchasing behavior EDA
@@ -591,6 +819,14 @@ threshold = customers["Purchase_Amount"].quantile(0.75)
 high_value = customers[customers["Purchase_Amount"] >= threshold]
 correlations = customers.select_dtypes(include="number").corr()
 ```
+
+**Code walkthrough**
+
+1. `create_dataset()` builds 50 example customer rows and leaves one rating blank. `info()` shows column types and nonblank counts, while `describe(include="all")` summarizes both numeric columns and text fields. `isna()` and `duplicated()` help check data quality.
+2. `.mode()` finds the category that occurs most often. `groupby("City")["Purchase_Amount"].mean()` works out the average purchase per city, and `.quantile(0.75)` sets the cutoff for high-value purchases. `select_dtypes(include="number")` picks the columns that can be compared with `.corr()`.
+3. Matplotlib saves two horizontal bar charts and a heatmap. The bars compare category totals and city averages. Each heatmap cell colors the correlation for one pair of numeric columns.
+
+**Real-life example.** An online shop can open the city chart to compare typical basket sizes. If its 75th-percentile cutoff were ₹20,000, a ₹22,000 purchase would qualify as high-value. A product category can be most frequent even if another category brings in more revenue.
 
 [Complete 50-record EDA and plotting program](solutions/question_29_customer_purchase_eda.py)
 
@@ -619,6 +855,14 @@ Run without arguments to open the GUI, or run headlessly:
 python solutions/question_30_image_dataset_management_system.py
 python solutions/question_30_image_dataset_management_system.py --source images --output results
 ```
+
+**Code walkthrough**
+
+1. The entry point reads `--source` and `--output`. With both supplied, it runs the manager directly. Without either, Tkinter opens a form. When you click Build Dataset, the app starts a background thread so the window can continue responding while the manager works.
+2. `discover()` finds supported files and `class_for()` reads each label from its first subfolder. `executor.submit()` gives `process_one()` a file and returns a `Future`, an object holding a result that will arrive later. `as_completed()` lets the manager collect files as their workers finish.
+3. `process_one()` saves a standardized copy when it succeeds and returns an `ImageRecord` with the original dimensions and format. For a handled processing error, it returns a record with the error message. `asdict()` turns each record into a dictionary so pandas can write one CSV row per file. The manager counts classes, decoded formats, and errors, then reports the summary.
+
+**Real-life example.** A wildlife club selects a folder containing `birds/` and `mammals/`. If workers find one valid JPEG, one valid PNG, and one broken image across the two folders, the CSV has three rows. The GUI reports three images, two classes, the two formats read successfully, and one corrupted file.
 
 [Complete architecture and working prototype](solutions/question_30_image_dataset_management_system.py)
 
